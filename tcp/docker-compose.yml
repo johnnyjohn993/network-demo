@@ -1,0 +1,20 @@
+services:
+  tcp_server:
+    image: python:3.11-slim
+    container_name: tcp_server
+    command: python server.py
+    volumes:
+      - ./server.py:/server.py
+    working_dir: /
+    ports:
+      - "6006:6006"
+
+  tcp_client:
+    image: python:3.11-slim
+    container_name: tcp_client
+    command: python client.py
+    volumes:
+      - ./client.py:/client.py
+    working_dir: /
+    depends_on:
+      - tcp_server

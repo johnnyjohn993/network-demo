@@ -1,0 +1,20 @@
+services:
+  udp_receiver:
+    image: python:3.11-slim
+    container_name: udp_receiver
+    command: python receiver.py
+    volumes:
+      - ./receiver.py:/receiver.py
+    working_dir: /
+    ports:
+      - "5005:5005"
+
+  udp_sender:
+    image: python:3.11-slim
+    container_name: udp_sender
+    command: python sender.py
+    volumes:
+      - ./sender.py:/sender.py
+    working_dir: /
+    depends_on:
+      - udp_receiver
